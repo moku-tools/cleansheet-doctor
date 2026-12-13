@@ -6,33 +6,49 @@
   <title>Terms of Service — CleanSheet Doctor | Moku Tools</title>
   <style>
     :root {
-      --primary: #1a73e8;
-      --primary-dark: #1557b0;
-      --accent: #188038;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 12px;
+      --bg: #070A13;
+      --bg-elevated: #0E1424;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --indigo: #6366F1;
+      --indigo-light: #818CF8;
+      --cyan: #22D3EE;
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --amber: #FBBF24;
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       color: var(--text);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(6, 182, 212, 0.12), transparent 60%);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--indigo-light); text-decoration: none; transition: color 0.15s; }
+    a:hover { color: var(--cyan); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
+      background: rgba(7, 10, 19, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
@@ -42,240 +58,123 @@
       gap: 16px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-      color: var(--text);
-    }
-    .brand:hover { text-decoration: none; }
-    .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
       font-size: 16px;
-      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand:hover { color: var(--text); }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
     .nav-links {
       display: flex;
-      gap: 16px;
-      font-size: 14px;
+      gap: 20px;
+      font-size: 13.5px;
       font-weight: 500;
     }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--text); }
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
+      padding: 2px;
       border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
     }
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 5px 10px;
-      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-secondary);
       cursor: pointer;
+      transition: all 0.15s;
     }
     .lang-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--indigo), #4F46E5);
       color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
     }
-    .hero {
-      padding: 64px 0 48px;
-      text-align: center;
-    }
-    .hero-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #e8f0fe;
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4.5vw, 44px);
-      line-height: 1.2;
-      margin: 0 0 16px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      max-width: 640px;
-      margin: 0 auto 28px;
-      font-size: 16px;
-      color: var(--muted);
-    }
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover { text-decoration: none; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
-    section { padding: 48px 0; }
-    .section-title {
-      font-size: 26px;
-      text-align: center;
-      margin: 0 0 10px;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      margin: 0 0 32px;
-      font-size: 15px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .pricing-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-    .pricing-card.pro {
-      border: 2px solid var(--primary);
-      box-shadow: 0 8px 24px rgba(26, 115, 232, 0.08);
-    }
-    .price {
-      font-size: 36px;
-      font-weight: 800;
-      margin: 8px 0 4px;
-    }
-    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
-    .price-note { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 24px;
-      flex: 1;
-    }
-    .check-list li {
-      padding: 6px 0;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .check-list li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 800;
-      margin-right: 4px;
-    }
+
+    /* Legal Document Card */
     .doc-card {
-      background: var(--surface);
+      background: rgba(14, 20, 36, 0.85);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      margin: 36px 0 48px;
+      border-radius: 16px;
+      padding: 40px;
+      margin: 40px 0 60px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
-    .doc-card h1 { margin-top: 0; font-size: 28px; }
+    .doc-card h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.025em;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
     .doc-card h2 {
       font-size: 18px;
-      margin-top: 28px;
+      margin: 30px 0 12px;
+      color: var(--text);
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
-    .doc-card p, .doc-card li { font-size: 14.5px; color: #334155; }
-    .doc-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
-    .highlight-box {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 6px;
-      margin: 16px 0;
-      font-size: 14px;
+    .doc-card p, .doc-card li {
+      font-size: 14.5px;
+      color: #CBD5E1;
     }
-    .scope-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 18px;
-      font-size: 13.5px;
-    }
-    .scope-table th, .scope-table td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .scope-table th { background: #f1f5f9; }
-    code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      word-break: break-all;
-    }
+    .doc-card ul { padding-left: 20px; }
+    .doc-card li { margin-bottom: 6px; }
     footer {
       border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 28px 0;
-      margin-top: 32px;
+      padding: 32px 0;
+      margin-top: 40px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Language Toggle */
     .lang-ja { display: none; }
     body.is-ja .lang-en { display: none; }
     body.is-ja .lang-ja { display: block; }
     body.is-ja span.lang-ja, body.is-ja a.lang-ja { display: inline; }
     span.lang-en, a.lang-en { display: inline; }
+
     @media (max-width: 640px) {
       .nav-links { display: none; }
+      .brand-sub { display: none; }
       .doc-card { padding: 22px; }
     }
 </style>
@@ -284,8 +183,21 @@
   <header>
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-badge">C</span>
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="csdGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#csdGrad)"/>
+  <rect x="6" y="7" width="14" height="18" rx="2.5" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="1.6"/>
+  <path d="M6 12.5H20M11.5 12.5V25" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.85"/>
+  <circle cx="22.5" cy="21.5" r="6" fill="#0B1020" stroke="#38BDF8" stroke-width="1.6"/>
+  <path d="M19.8 21.5L21.7 23.4L25.4 19.6" stroke="#34D399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
         <span>CleanSheet Doctor</span>
+        <span class="brand-sub">by Moku Tools</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links">
@@ -393,18 +305,16 @@
       var isJa = (lang === 'ja');
       document.body.classList.toggle('is-ja', isJa);
       document.documentElement.lang = isJa ? 'ja' : 'en';
-      document.getElementById('btnEn').classList.toggle('active', !isJa);
-      document.getElementById('btnJa').classList.toggle('active', isJa);
+      var enBtn = document.getElementById('btnEn');
+      var jaBtn = document.getElementById('btnJa');
+      if (enBtn) enBtn.classList.toggle('active', !isJa);
+      if (jaBtn) jaBtn.classList.toggle('active', isJa);
       try { localStorage.setItem('csd_site_lang', lang); } catch (e) {}
     }
     (function() {
       var saved = '';
       try { saved = localStorage.getItem('csd_site_lang') || ''; } catch (e) {}
-      if (saved === 'ja' || saved === 'en') {
-        setSiteLang(saved);
-      } else {
-        setSiteLang('en');
-      }
+      setSiteLang(saved === 'ja' ? 'ja' : 'en');
     })();
   </script>
 
