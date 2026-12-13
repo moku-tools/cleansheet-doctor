@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanSheet Doctor — 1-Click Sheet Diagnosis &amp; Auto-Cleanup | Moku Tools</title>
+  <meta name="description" content="CleanSheet Doctor is a Google Sheets add-on by Moku Tools that diagnoses and fixes messy spreadsheet data in one click while protecting formulas, links, and IDs.">
+  <!-- ▼ Step 2-3: Google Search Console のHTMLタグ(<meta name="google-site-verification" ...>)をこの下の行に貼ってください -->
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --accent: #188038;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    section { padding: 48px 0; }
+    .section-title {
+      font-size: 26px;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-size: 15px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card.pro {
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(26, 115, 232, 0.08);
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .price-note { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      flex: 1;
+    }
+    .check-list li {
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin: 36px 0 48px;
+    }
+    .doc-card h1 { margin-top: 0; font-size: 28px; }
+    .doc-card h2 {
+      font-size: 18px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-card p, .doc-card li { font-size: 14.5px; color: #334155; }
+    .doc-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .highlight-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13.5px;
+    }
+    .scope-table th, .scope-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .scope-table th { background: #f1f5f9; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .lang-ja { display: none; }
+    body.is-ja .lang-en { display: none; }
+    body.is-ja .lang-ja { display: block; }
+    body.is-ja span.lang-ja, body.is-ja a.lang-ja { display: inline; }
+    span.lang-en, a.lang-en { display: inline; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .doc-card { padding: 22px; }
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">C</span>
+        <span>CleanSheet Doctor</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#features"><span class="lang-en">Features</span><span class="lang-ja">機能</span></a>
+          <a href="#safety"><span class="lang-en">Safety</span><span class="lang-ja">安全設計</span></a>
+          <a href="#pricing"><span class="lang-en">Pricing</span><span class="lang-ja">料金</span></a>
+          <a href="privacy.html"><span class="lang-en">Privacy</span><span class="lang-ja">プライバシー</span></a>
+          <a href="terms.html"><span class="lang-en">Terms</span><span class="lang-ja">利用規約</span></a>
+        </nav>
+        <div class="lang-switch" aria-label="Language">
+          <button id="btnEn" class="lang-btn active" onclick="setSiteLang('en')">EN</button>
+          <button id="btnJa" class="lang-btn" onclick="setSiteLang('ja')">JP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-tag">
+          <span class="lang-en">Google Sheets Add-on by Moku Tools</span>
+          <span class="lang-ja">Moku Tools 製 Googleスプレッドシートアドオン</span>
+        </div>
+        <h1>
+          <span class="lang-en">Diagnose &amp; Clean Messy Spreadsheets in 1 Click</span>
+          <span class="lang-ja">ぐちゃぐちゃなシートを<br>1クリックで自動診断＆一括修復</span>
+        </h1>
+        <p>
+          <span class="lang-en">CleanSheet Doctor automatically detects extra spaces, full/half-width mismatches, text-formatted numbers, inconsistent dates, duplicate rows, and text variants — then cleans them safely in seconds without breaking formulas.</span>
+          <span class="lang-ja">余計な空白・全角半角・文字列数値・日付バラつき・重複行・表記ゆれを自動で洗い出し、数式やリンクを保護したまま数秒で一括修復。毎月のCSV整形もプリセットで1クリック完了します。</span>
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">
+            <span class="lang-en">Explore Features</span>
+            <span class="lang-ja">機能を見る</span>
+          </a>
+          <a class="btn btn-secondary" href="#pricing">
+            <span class="lang-en">View Pricing</span>
+            <span class="lang-ja">料金プランを見る</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="lang-en">Everything You Need, Nothing You Don't</span>
+          <span class="lang-ja">実務で本当に使う6つの修復を1画面に集約</span>
+        </h2>
+        <p class="section-sub">
+          <span class="lang-en">No cluttered 40-button menus. Scan your sheet, review counts, and fix in one click.</span>
+          <span class="lang-ja">複雑な設定画面は不要。診断して件数を確認し、チェックを入れて実行するだけです。</span>
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3><span class="lang-en">Whitespace &amp; Width Cleanup</span><span class="lang-ja">空白・改行＆全半角の統一</span></h3>
+            <p><span class="lang-en">Trims leading/trailing spaces, double spaces, invisible characters, and normalizes full/half-width alphanumeric characters.</span><span class="lang-ja">前後の余計なスペース、連続空白、不要な改行、全角英数字・記号の混在を一括で整えます。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Numbers, % &amp; Currencies</span><span class="lang-ja">数値・%・会計括弧マイナス修復</span></h3>
+            <p><span class="lang-en">Converts text-formatted numbers, currency values ($, ¥, €, £), percentages, and accounting negatives like ($1,200.50) into real numbers.</span><span class="lang-ja">文字列化した金額（¥, $, €, £）、パーセント、会計表記の括弧マイナスを正しい数値へ変換します。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Dates &amp; Timestamps</span><span class="lang-ja">日付・時刻フォーマット統一</span></h3>
+            <p><span class="lang-en">Standardizes mixed US (MM/DD/YYYY), EU (DD/MM/YYYY), Japanese, and English month dates while preserving existing timestamps.</span><span class="lang-ja">和暦・スラッシュ・ハイフン・US/EU表記が混在した日付を、時刻を消さずに希望の形式へ統一します。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Smart Text Variant Detection</span><span class="lang-ja">誤爆ゼロ設計の表記ゆれ検知</span></h3>
+            <p><span class="lang-en">3-stage detection catches variants like "(株)ABC" vs "ABC Inc." while guarding against false merges like "Branch 1" vs "Branch 2".</span><span class="lang-ja">3段階アルゴリズムで会社名やカテゴリの表記ゆれを抽出。数字違いや別固有名詞の誤統合を防ぎます。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Exact Duplicate Row Removal</span><span class="lang-ja">完全重複行の高速バッチ削除</span></h3>
+            <p><span class="lang-en">Detects and removes exact duplicate rows cleanly, with automatic warnings when filters or merged cells are present.</span><span class="lang-ja">シート内の完全重複行をまとめて削除。フィルタや結合セルがある場合は安全のため自動警告します。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">1-Click Saved Presets (Pro)</span><span class="lang-ja">1クリック保存プリセット (Pro)</span></h3>
+            <p><span class="lang-en">Save your cleanup and variant rules once. Dynamic header matching re-runs your exact workflow on next month's CSV even if columns shift.</span><span class="lang-ja">修復ルールと表記ゆれ辞書を保存し、毎月の新しいシートでも見出し名で自動追従して1クリック実行できます。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="lang-en">Built with 5 Safety Guardrails &amp; Strict Privacy</span>
+          <span class="lang-ja">データを壊さない5大安全ガードレール＆最小権限</span>
+        </h2>
+        <p class="section-sub">
+          <span class="lang-en">Your spreadsheet data never leaves Google's environment.</span>
+          <span class="lang-ja">シートの中身を外部サーバーへ送信することは一切ありません。</span>
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3><span class="lang-en">Formula &amp; Spill Protection</span><span class="lang-ja">数式・スピル展開領域の保護</span></h3>
+            <p><span class="lang-en">Automatically skips formulas and ARRAYFORMULA / QUERY / FILTER spill ranges so calculations never break.</span><span class="lang-ja">通常の数式だけでなく、ARRAYFORMULA・QUERY・FILTERの展開先セルも自動検知して保護します。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Links &amp; Leading-Zero IDs</span><span class="lang-ja">リンク・先頭ゼロIDの保護</span></h3>
+            <p><span class="lang-en">Preserves hyperlinks, rich-text styling, 15+ digit IDs, and leading-zero codes (such as ZIP codes and phone numbers).</span><span class="lang-ja">ハイパーリンクや郵便番号・電話番号・15桁超えIDなどの先頭ゼロ落ちを防止します。</span></p>
+          </div>
+          <div class="card">
+            <h3><span class="lang-en">Auto Backup &amp; Minimal Scope</span><span class="lang-ja">自動バックアップ＆最小権限</span></h3>
+            <p><span class="lang-en">Creates a backup sheet before cleanup and requests only <code>spreadsheets.currentonly</code> — never accessing your other Drive files.</span><span class="lang-ja">修復前にバックアップシートを自動作成。権限は「今開いているシートのみ」に限定しています。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="lang-en">Simple, Transparent Pricing</span>
+          <span class="lang-ja">シンプルな料金プラン</span>
+        </h2>
+        <p class="section-sub">
+          <span class="lang-en">Start for free. Upgrade anytime for unlimited spreadsheets and saved presets.</span>
+          <span class="lang-ja">まずは無料でお試し。大規模シートや定例業務にはProプランをご利用ください。</span>
+        </p>
+        <div class="grid-2">
+          <div class="pricing-card">
+            <h3>Free</h3>
+            <div class="price">$0 <span>/ <span class="lang-en">forever</span><span class="lang-ja">ずっと無料</span></span></div>
+            <div class="price-note"><span class="lang-en">No credit card required</span><span class="lang-ja">クレジットカード登録不要</span></div>
+            <ul class="check-list">
+              <li><span class="lang-en">All 6 core cleanup &amp; variant checks</span><span class="lang-ja">全6項目の自動診断＆一括修復</span></li>
+              <li><span class="lang-en">Up to 500 rows per cleanup</span><span class="lang-ja">1回あたり500行まで対応</span></li>
+              <li><span class="lang-en">5 cleanup runs per month (scans unlimited)</span><span class="lang-ja">月5回まで修復実行（診断は無制限）</span></li>
+              <li><span class="lang-en">1 saved 1-click preset</span><span class="lang-ja">プリセット保存 1件</span></li>
+              <li><span class="lang-en">Automatic backup &amp; 5 safety guardrails</span><span class="lang-ja">自動バックアップ＆5大安全保護</span></li>
+            </ul>
+          </div>
+
+          <div class="pricing-card pro">
+            <h3>Pro</h3>
+            <div class="price">$9 <span>/ <span class="lang-en">month</span><span class="lang-ja">月</span></span></div>
+            <div class="price-note"><span class="lang-en">or $79 / year (save 26%) — Managed securely via Polar</span><span class="lang-ja">年額プラン $79/年（26%お得）— Polar経由で安全に決済</span></div>
+            <ul class="check-list">
+              <li><span class="lang-en">Unlimited rows per cleanup (up to 20,000 rows)</span><span class="lang-ja">行数制限解除（最大20,000行まで一括対応）</span></li>
+              <li><span class="lang-en">Unlimited monthly cleanup runs</span><span class="lang-ja">月間の修復実行回数 無制限</span></li>
+              <li><span class="lang-en">Up to 20 saved 1-click presets</span><span class="lang-ja">プリセット保存 最大20件</span></li>
+              <li><span class="lang-en">Use on up to 3 instances per license key</span><span class="lang-ja">1ライセンスキーで最大3台まで利用可能</span></li>
+              <li><span class="lang-en">Cancel anytime via Polar customer portal</span><span class="lang-ja">Polarポータルからいつでも解約・端末解除可能</span></li>
+            </ul>
+            <!-- ▼ 本番PolarのCheckout Link作成後、href="#support" をそのURLに差し替えます -->
+            <a class="btn btn-primary" href="#support">
+              <span class="lang-en">Upgrade in Add-on Sidebar</span>
+              <span class="lang-ja">アドオン内の「Pro / キー」からアップグレード</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="card" style="text-align:center;">
+          <h3><span class="lang-en">Support &amp; Contact</span><span class="lang-ja">サポート・お問い合わせ</span></h3>
+          <p style="margin-bottom:12px;">
+            <span class="lang-en">Questions, bug reports, or feature requests? Contact Moku Tools anytime:</span>
+            <span class="lang-ja">ご質問・不具合報告・機能リクエストは Moku Tools サポートまでお気軽にご連絡ください。</span>
+          </p>
+          <p><strong><a href="mailto:moku.tools.support@gmail.com">moku.tools.support@gmail.com</a></strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        &copy; 2026 Moku Tools.
+        <span class="lang-en">CleanSheet Doctor is an independent add-on and is not affiliated with Google LLC.</span>
+        <span class="lang-ja">CleanSheet DoctorはMoku Toolsによる独立したアドオンであり、Google LLCとは提携していません。</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-ja">ホーム</span></a>
+        <a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ja">プライバシーポリシー</span></a>
+        <a href="terms.html"><span class="lang-en">Terms of Service</span><span class="lang-ja">利用規約</span></a>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    function setSiteLang(lang) {
+      var isJa = (lang === 'ja');
+      document.body.classList.toggle('is-ja', isJa);
+      document.documentElement.lang = isJa ? 'ja' : 'en';
+      document.getElementById('btnEn').classList.toggle('active', !isJa);
+      document.getElementById('btnJa').classList.toggle('active', isJa);
+      try { localStorage.setItem('csd_site_lang', lang); } catch (e) {}
+    }
+    (function() {
+      var saved = '';
+      try { saved = localStorage.getItem('csd_site_lang') || ''; } catch (e) {}
+      if (saved === 'ja' || saved === 'en') {
+        setSiteLang(saved);
+      } else {
+        setSiteLang('en');
+      }
+    })();
+  </script>
+
+</body>
+</html>

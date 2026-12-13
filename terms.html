@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — CleanSheet Doctor | Moku Tools</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --accent: #188038;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    section { padding: 48px 0; }
+    .section-title {
+      font-size: 26px;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-size: 15px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card.pro {
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(26, 115, 232, 0.08);
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .price-note { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      flex: 1;
+    }
+    .check-list li {
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin: 36px 0 48px;
+    }
+    .doc-card h1 { margin-top: 0; font-size: 28px; }
+    .doc-card h2 {
+      font-size: 18px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-card p, .doc-card li { font-size: 14.5px; color: #334155; }
+    .doc-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .highlight-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13.5px;
+    }
+    .scope-table th, .scope-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .scope-table th { background: #f1f5f9; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .lang-ja { display: none; }
+    body.is-ja .lang-en { display: none; }
+    body.is-ja .lang-ja { display: block; }
+    body.is-ja span.lang-ja, body.is-ja a.lang-ja { display: inline; }
+    span.lang-en, a.lang-en { display: inline; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .doc-card { padding: 22px; }
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">C</span>
+        <span>CleanSheet Doctor</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="index.html"><span class="lang-en">Home</span><span class="lang-ja">ホーム</span></a>
+          <a href="privacy.html"><span class="lang-en">Privacy</span><span class="lang-ja">プライバシー</span></a>
+          <a href="terms.html"><span class="lang-en">Terms</span><span class="lang-ja">利用規約</span></a>
+        </nav>
+        <div class="lang-switch" aria-label="Language">
+          <button id="btnEn" class="lang-btn active" onclick="setSiteLang('en')">EN</button>
+          <button id="btnJa" class="lang-btn" onclick="setSiteLang('ja')">JP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <div class="lang-en">
+        <h1>Terms of Service</h1>
+        <p class="doc-meta"><strong>Application:</strong> CleanSheet Doctor &nbsp;|&nbsp; <strong>Developer:</strong> Moku Tools &nbsp;|&nbsp; <strong>Last Updated:</strong> December 14, 2026</p>
+
+        <p>By installing or using CleanSheet Doctor ("the Add-on"), developed and operated by Moku Tools ("we", "our"), you agree to these Terms of Service.</p>
+
+        <h2>1. Service Description &amp; Plans</h2>
+        <ul>
+          <li><strong>Free Plan:</strong> Provides core spreadsheet diagnosis and cleanup up to 500 rows per run, up to 5 cleanup runs per calendar month, and 1 saved preset.</li>
+          <li><strong>Pro Plan:</strong> Paid subscription ($9/month or $79/year) unlocking unlimited monthly runs, larger sheets (up to Google Apps Script execution limits, capped at 20,000 rows per scan), and up to 20 saved presets.</li>
+        </ul>
+
+        <h2>2. Billing, License Keys &amp; Cancellation</h2>
+        <ul>
+          <li>All Pro plan purchases, renewals, taxes, and receipts are handled by <strong>Polar</strong> (<a href="https://polar.sh" target="_blank" rel="noopener">polar.sh</a>) as Merchant of Record.</li>
+          <li>Upon subscription, you receive a license key usable on up to 3 instances. You may deactivate an instance inside the Add-on sidebar or via the Polar customer portal.</li>
+          <li>Subscriptions renew automatically unless canceled prior to the next billing date via the Polar customer portal. After cancellation, Pro access remains active until the end of the current paid billing period.</li>
+          <li>If you experience a technical issue that prevents CleanSheet Doctor from functioning as described, please contact us within 14 days of purchase to request assistance or a refund review.</li>
+        </ul>
+
+        <h2>3. User Responsibilities &amp; Data Backups</h2>
+        <p>CleanSheet Doctor includes an automatic backup option and safety guardrails to protect formulas and links. However, you remain solely responsible for maintaining backups of critical business data and reviewing cleaned results before relying on them.</p>
+
+        <h2>4. Acceptable Use</h2>
+        <p>You agree not to reverse engineer, redistribute, share license keys publicly beyond the allowed activation limit, or attempt to bypass plan usage limits.</p>
+
+        <h2>5. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>The Add-on is provided "AS IS" and "AS AVAILABLE" without warranties of any kind. Because CleanSheet Doctor operates on top of Google Workspace / Google Apps Script, availability and execution speed depend on Google's platform. To the maximum extent permitted by law, Moku Tools shall not be liable for any indirect, incidental, or consequential damages, or for any loss of data or profits arising from use of the Add-on. Our total cumulative liability shall not exceed the fees paid by you for the Add-on during the 12 months preceding the claim.</p>
+
+        <h2>6. Changes to Service or Terms</h2>
+        <p>We may modify features, pricing for future subscribers, or these Terms from time to time. Continued use of the Add-on after updates constitutes acceptance of the revised Terms.</p>
+
+        <h2>7. Contact</h2>
+        <p>For support or questions regarding these Terms, contact Moku Tools at: <a href="mailto:moku.tools.support@gmail.com">moku.tools.support@gmail.com</a></p>
+      </div>
+
+      <div class="lang-ja">
+        <h1>利用規約</h1>
+        <p class="doc-meta"><strong>対象アプリ：</strong>CleanSheet Doctor &nbsp;|&nbsp; <strong>運営者：</strong>Moku Tools &nbsp;|&nbsp; <strong>最終更新日：</strong>2026年12月14日</p>
+
+        <p>本利用規約（以下「本規約」）は、Moku Tools（以下「当方」）が提供するGoogleスプレッドシート向けアドオン「CleanSheet Doctor」（以下「本アドオン」）の利用条件を定めるものです。本アドオンをインストールまたは利用することで、ユーザーは本規約に同意したものとみなされます。</p>
+
+        <h2>1. 提供プランと機能</h2>
+        <ul>
+          <li><strong>Freeプラン（無料）：</strong> 1回あたり500行まで、月5回までの修復実行、プリセット保存1件を利用できます。</li>
+          <li><strong>Proプラン（有料）：</strong> 月額$9または年額$79のサブスクリプションにより、月間実行回数無制限、大規模シート対応（1回の診断上限20,000行）、プリセット保存最大20件を利用できます。</li>
+        </ul>
+
+        <h2>2. 決済・ライセンスキー・解約</h2>
+        <ul>
+          <li>Proプランの決済・自動更新・領収書発行・税務処理は、販売代行（Merchant of Record）である <strong>Polar</strong>（<a href="https://polar.sh" target="_blank" rel="noopener">polar.sh</a>）が担当します。</li>
+          <li>購入後に発行されるライセンスキーは最大3台（3インスタンス）まで有効化できます。不要になった端末枠はアドオン内またはPolarの購入者ポータルから解除できます。</li>
+          <li>サブスクリプションは次回更新日前にPolarの購入者ポータルから解約しない限り自動更新されます。解約後も、支払い済み期間の終了まではPro機能を利用できます。</li>
+          <li>本アドオンが説明どおりに動作しない等の技術的な問題が生じた場合は、購入後14日以内にサポート窓口までご連絡ください。</li>
+        </ul>
+
+        <h2>3. ユーザーの責任とバックアップ</h2>
+        <p>本アドオンは修復前の自動バックアップ機能や各種保護機能を備えていますが、重要な業務データのバックアップ管理および修復結果の最終確認はユーザー自身の責任において行うものとします。</p>
+
+        <h2>4. 禁止事項</h2>
+        <p>本アドオンのリバースエンジニアリング、無断再配布、許可された上限を超えたライセンスキーの公開・共有、または利用制限の不正回避を行ってはなりません。</p>
+
+        <h2>5. 免責事項および責任の制限</h2>
+        <p>本アドオンは現状有姿で提供されます。Google WorkspaceおよびGoogle Apps Scriptの仕様変更・障害等に伴う動作制限について、当方は完全性を保証しません。法令で許容される最大限の範囲において、当方は本アドオンの利用により生じた間接損害・特別損害・データ消失・逸失利益について責任を負わず、当方が負う賠償責任の上限は、請求の原因となった事由の発生前12か月間にユーザーが当方に支払った利用料金の総額とします。</p>
+
+        <h2>6. 規約・サービスの変更</h2>
+        <p>当方は必要に応じて本アドオンの機能や本規約を変更できるものとします。変更後に本アドオンを継続利用した場合、変更後の規約に同意したものとみなされます。</p>
+
+        <h2>7. お問い合わせ</h2>
+        <p>本規約に関するお問い合わせは、Moku Tools サポート窓口（<a href="mailto:moku.tools.support@gmail.com">moku.tools.support@gmail.com</a>）までご連絡ください。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Moku Tools. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-ja">ホーム</span></a>
+        <a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ja">プライバシーポリシー</span></a>
+        <a href="terms.html"><span class="lang-en">Terms of Service</span><span class="lang-ja">利用規約</span></a>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    function setSiteLang(lang) {
+      var isJa = (lang === 'ja');
+      document.body.classList.toggle('is-ja', isJa);
+      document.documentElement.lang = isJa ? 'ja' : 'en';
+      document.getElementById('btnEn').classList.toggle('active', !isJa);
+      document.getElementById('btnJa').classList.toggle('active', isJa);
+      try { localStorage.setItem('csd_site_lang', lang); } catch (e) {}
+    }
+    (function() {
+      var saved = '';
+      try { saved = localStorage.getItem('csd_site_lang') || ''; } catch (e) {}
+      if (saved === 'ja' || saved === 'en') {
+        setSiteLang(saved);
+      } else {
+        setSiteLang('en');
+      }
+    })();
+  </script>
+
+</body>
+</html>
